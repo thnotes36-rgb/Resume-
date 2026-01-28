@@ -154,7 +154,7 @@ const polishText = async (text: string, role: string, type: 'summary' | 'experie
 
 const ResumePreview = React.forwardRef(({ data }: { data: ResumeData }, ref: any) => {
   return (
-    <div ref={ref} id="resume-document" className="bg-white p-[0.6in] resume-paper text-slate-900 min-h-[11in] w-full print:p-0 print:shadow-none print:m-0 border-t-[12px] border-indigo-900">
+    <div ref={ref} id="resume-document" className="bg-white p-[0.6in] resume-paper text-slate-900 min-h-[11in] w-full print:p-0 print:shadow-none print:m-0 border-t-[12px] border-indigo-900 overflow-hidden">
       {/* Header Area */}
       <div className="flex flex-col mb-10 border-b-2 border-slate-100 pb-8">
         <h1 className="text-5xl font-black uppercase tracking-tighter text-slate-900 mb-2 leading-none">
@@ -277,7 +277,6 @@ const App = () => {
 
   const handlePrint = () => {
     // Explicitly print the document. 
-    // The CSS @media print block is optimized to hide everything except #resume-document.
     window.print();
   };
 
@@ -697,49 +696,38 @@ const App = () => {
           .print-hidden,
           button,
           [class*="shadow-"],
-          [class*="bg-slate-200"] {
+          [class*="bg-slate-200"],
+          [class*="backdrop-blur"] {
             display: none !important;
           }
-          #root > div > main {
-            display: block !important;
-            width: 100% !important;
-            height: auto !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow: visible !important;
-          }
+          #root > div, 
+          #root > div > main,
           #root > div > main > div:last-child {
             display: block !important;
             width: 100% !important;
             height: auto !important;
-            background: white !important;
-            padding: 0 !important;
             margin: 0 !important;
+            padding: 0 !important;
             overflow: visible !important;
-          }
-          #root > div > main > div:last-child > div {
-            max-width: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
+            background: white !important;
+            position: static !important;
             transform: none !important;
-            box-shadow: none !important;
           }
           #resume-document {
+            display: block !important;
             width: 210mm !important;
             min-height: 297mm !important;
-            padding: 15mm !important;
+            padding: 20mm !important;
             margin: 0 auto !important;
-            border-top-width: 12px !important;
+            border-top: 12px solid #312e81 !important; /* Force indigo top border */
             background: white !important;
-            display: block !important;
+            box-shadow: none !important;
             visibility: visible !important;
-            position: absolute !important;
-            top: 0 !important;
-            left: 0 !important;
           }
           * {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            overflow: visible !important;
           }
         }
         @keyframes bounce-short {
